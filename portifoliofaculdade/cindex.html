@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahslam Mendes - Desenvolvedor</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', 'Inter', 'sans-serif'],
+            heading: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            primary: '#3b82f6', // blue-500
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Oswald (para o título principal) e Geist/Inter (para o corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Oswald:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Devicon for Tech Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <style>
+    body {
+      background-color: #050505;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Aura Glow Background Effects - Inspirado no UnicornStudio */
+    .aura-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -1;
+      background: #000000;
+    }
+
+    .aura-glow-1 {
+      position: absolute;
+      top: -10%;
+      left: 10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 60%);
+      filter: blur(100px);
+      border-radius: 50%;
+    }
+
+    .aura-glow-2 {
+      position: absolute;
+      bottom: -10%;
+      right: 5%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 60%);
+      filter: blur(120px);
+      border-radius: 50%;
+    }
+
+    .glassmorphism {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Glowing Button Animation - Inspirado no Finex SaaS */
+    @keyframes beam-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Floating Animations for Image Elements */
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .float-anim {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float-delayed {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .float-anim-delayed {
+      animation: float-delayed 5s ease-in-out infinite 1s;
+    }
+
+    @keyframes breathe {
+
+      0%,
+      100% {
+        transform: scale(1);
+        filter: brightness(0.9);
+      }
+
+      50% {
+        transform: scale(1.05);
+        filter: brightness(1.1);
+      }
+    }
+
+    .img-breathe {
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    /* Scroll animations like Finex */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up {
+      animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .delay-100 {
+      animation-delay: 100ms;
+    }
+
+    .delay-200 {
+      animation-delay: 200ms;
+    }
+
+    .delay-300 {
+      animation-delay: 300ms;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-primary selection:text-white min-h-screen flex flex-col justify-center relative">
+
+  <!-- Background Animation (Unicorn Studio - Finex SaaS) -->
+  <div
+    class="fixed inset-0 -z-20 w-full h-[100vh] saturate-150 brightness-125 -hue-rotate-60 pointer-events-none bg-black"
+    style="mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);">
+    <div class="absolute w-full h-full left-0 top-0 opacity-60 mix-blend-screen" data-us-project="HzcaAbRLaALMhHJp8gLY">
+    </div>
+    <script type="text/javascript">
+      !function () { if (!window.UnicornStudio) { window.UnicornStudio = { isInitialized: !1 }; var i = document.createElement("script"); i.src = "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js", i.onload = function () { window.UnicornStudio.isInitialized || (UnicornStudio.init(), window.UnicornStudio.isInitialized = !0) }, (document.head || document.body).appendChild(i) } }();
+    </script>
+  </div>
+
+  <!-- Navbar (Opcional, minimalista para compor a estética) -->
+  <header class="flex z-50 fixed w-full pt-6 px-4 top-0 right-0 left-0 items-center justify-center">
+    <div
+      class="flex fade-up bg-black/90 w-full max-w-5xl border border-white/10 rounded-full py-3 px-6 sm:px-8 relative shadow-2xl backdrop-blur-md items-center justify-between">
+
+      <!-- Esquerda: Nome -->
+      <a href="#" class="text-lg md:text-xl font-sans font-medium text-white hover:text-blue-400 transition-colors">
+        Ahslam Mendes
+      </a>
+
+      <!-- Centro: Links -->
+      <nav class="hidden md:flex gap-8 absolute left-1/2 -translate-x-1/2 items-center">
+        <a href="#projetos" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Projetos</a>
+        <a href="#sobre" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Sobre</a>
+        <a href="#contato" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Contato</a>
+      </nav>
+
+      <!-- Direita: CTA / Mobile Menu -->
+      <div class="flex items-center gap-4">
+        <button class="md:hidden text-gray-400 hover:text-white transition-colors">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+        <a href="#contato"
+          class="hidden md:flex group transition-all duration-300 hover:bg-blue-500/10 hover:border-blue-400 hover:shadow-[0_0_20px_rgba(59,130,246,0.6),inset_0_0_10px_rgba(59,130,246,0.2)] hover:scale-[1.02] items-center justify-center bg-black/60 border-blue-500 border rounded-full px-6 py-2 shadow-[0_0_15px_rgba(59,130,246,0.4),inset_0_0_5px_rgba(59,130,246,0.1)]">
+          <span
+            class="text-sm transition-colors group-hover:text-white font-medium text-white/90 tracking-tight z-10 relative">Falar
+            comigo</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main
+    class="w-full max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-20 lg:pt-32 lg:pb-0 min-h-screen relative z-10 flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-24">
+
+    <!-- Left Col (Text Content) -->
+    <div class="w-full lg:w-[55%] flex flex-col items-start text-left space-y-8 opacity-0 fade-up delay-100">
+
+      <!-- New Badge (Estilo Finex) -->
+      <div
+        class="inline-flex items-center gap-3 px-1.5 py-1.5 pr-4 rounded-full bg-white/5 border border-white/10 glassmorphism hover:bg-white/10 transition-colors cursor-pointer group">
+        <span
+          class="bg-blue-500/20 text-blue-400 rounded-full px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider">Perfil
+          Profissional</span>
+        <span class="text-xs text-gray-300 font-medium group-hover:text-white transition-colors">Conheça minha
+          trajetória</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-gray-500 group-hover:text-white transition-colors"></i>
+      </div>
+
+      <!-- Heading -->
+      <h1
+        class="text-4xl md:text-5xl lg:text-[3.25rem] xl:text-6xl font-heading font-light tracking-tight leading-[1.1] max-w-2xl">
+        Transformando <span class="text-blue-500 font-medium">lógica e café</span><br class="hidden sm:block" /> em
+        soluções eficientes.
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-lg md:text-xl text-gray-400 leading-relaxed font-sans max-w-xl">
+        Olá, eu sou o <strong class="text-white font-medium">Ahslam Mendes</strong>. Sou estudante de Análise e
+        Desenvolvimento de Sistemas, com foco em criar códigos limpos e aplicações que resolvem problemas reais.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 pt-4 w-full sm:w-auto">
+        <!-- Glowing button (Estilo Finex) -->
+        <button
+          class="group inline-flex overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.5)] focus:outline-none sm:w-auto text-sm font-medium text-white w-full h-[54px] rounded-full relative items-center justify-center px-8"
+          style="--border-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.2)); --border-radius-before: 9999px">
+
+          <!-- Full Border Beam -->
+          <div class="absolute inset-0 -z-20 rounded-full overflow-hidden p-[1px]">
+            <div class="absolute inset-[-100%] bg-[conic-gradient(from_0deg,transparent_0_300deg,#3b82f6_360deg)]"
+              style="animation: beam-spin 3s linear infinite;"></div>
+            <div class="absolute inset-[1px] rounded-full bg-[#050505]"></div>
+          </div>
+
+          <!-- Inner Background & Effects -->
+          <div
+            class="absolute top-[2px] right-[2px] bottom-[2px] left-[2px] overflow-hidden bg-[#0A0A0A] rounded-full -z-10">
+            <!-- Gradient Background -->
+            <div class="absolute inset-0 bg-gradient-to-b from-blue-900/20 to-transparent"></div>
+            <!-- Vertical Lines Animation -->
+            <div class="absolute inset-0 opacity-[0.07] mix-blend-plus-lighter"
+              style="background-image: repeating-linear-gradient(90deg, #fff, #fff 1px, transparent 1px, transparent 8px); background-size: 24px 100%; animation: lines-slide 1.5s linear infinite;">
+            </div>
+            <!-- Blue Glow on Hover -->
+            <div
+              class="absolute bottom-0 left-1/2 -translate-x-1/2 w-2/3 h-1/2 bg-blue-500/20 blur-[12px] rounded-full pointer-events-none transition-colors duration-500 group-hover:bg-blue-500/40">
+            </div>
+          </div>
+
+          <span
+            class="relative z-10 flex items-center gap-2 uppercase font-semibold tracking-wider text-white/90 group-hover:text-white pt-0.5">
+            Ver Meus Projetos
+            <i data-lucide="arrow-right"
+              class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i>
+          </span>
+
+          <style>
+            @keyframes lines-slide {
+              0% {
+                background-position: 0 0;
+              }
+
+              100% {
+                background-position: 24px 0;
+              }
+            }
+
+            [style*="--border-gradient"]::before {
+              content: "";
+              position: absolute;
+              inset: 0;
+              padding: 1px;
+              border-radius: var(--border-radius-before, inherit);
+              -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+              mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+              -webkit-mask-composite: xor;
+              mask-composite: exclude;
+              background: var(--border-gradient);
+              pointer-events: none;
+            }
+          </style>
+        </button>
+
+        <!-- Secondary Button -->
+        <button
+          class="flex items-center justify-center gap-2 px-8 py-4 rounded-full text-sm font-medium text-white bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300 w-full sm:w-auto shadow-[inset_0_0_10px_rgba(255,255,255,0.05)]">
+          Entrar em Contato
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Col (Image / Visuals with Components) -->
+    <div
+      class="w-full lg:w-[45%] flex justify-center lg:justify-end relative opacity-0 fade-up delay-300 mt-24 lg:mt-16">
+
+      <!-- Big Glow behind image -->
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-blue-600/10 rounded-full blur-[80px] -z-10">
+      </div>
+
+      <!-- Image Wrapper Main -->
+      <div
+        class="relative w-full max-w-[400px] aspect-[4/5] rounded-[2.5rem] p-1 transform rotate-2 hover:rotate-0 transition-all duration-500 float-anim group bg-gradient-to-br from-blue-500/80 via-cyan-400/40 to-blue-600/80 shadow-[0_0_30px_rgba(59,130,246,0.3)] hover:shadow-[0_0_60px_rgba(59,130,246,0.6)]">
+
+        <!-- Glowing aura for the border -->
+        <div
+          class="absolute inset-0 bg-gradient-to-br from-blue-500 via-cyan-400 to-blue-600 blur-xl opacity-30 group-hover:opacity-60 transition-opacity duration-500 rounded-[2.5rem] -z-10">
+        </div>
+
+        <!-- Inner Dark Layer -->
+        <div class="w-full h-full rounded-[2.35rem] p-2 bg-[#0a0a0c] relative z-10 flex flex-col justify-center">
+
+          <!-- Floating UI Element 2: Status (Estilo Cool Dashboard - Emerald) -->
+          <div
+            class="absolute -bottom-6 -left-8 bg-emerald-950/80 border border-emerald-500/30 rounded-2xl p-3 shadow-2xl z-20 transition-transform duration-500 group-hover:translate-y-2 group-hover:-translate-x-2 backdrop-blur-xl float-anim hidden sm:flex">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
+              </div>
+              <div class="pr-2">
+                <p class="text-[9px] text-emerald-200/70 uppercase tracking-widest font-bold">Status</p>
+                <p class="text-[12px] font-bold text-emerald-50">Disponível para projetos</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Tech Icons -->
+          <div
+            class="absolute -top-10 -left-6 w-14 h-14 bg-[#0a0a0c]/80 border border-white/10 rounded-full flex items-center justify-center backdrop-blur-xl shadow-[0_0_20px_rgba(59,130,246,0.15)] float-anim z-30 group-hover:scale-110 group-hover:-rotate-12 transition-all duration-500 hover:border-blue-500/50">
+            <i class="devicon-python-plain text-2xl text-blue-400"></i>
+          </div>
+          <div
+            class="absolute top-1/4 -right-10 w-16 h-16 bg-[#0a0a0c]/80 border border-white/10 rounded-full flex items-center justify-center backdrop-blur-xl shadow-[0_0_20px_rgba(59,130,246,0.15)] float-anim-delayed z-30 group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 delay-75 hover:border-blue-400/50">
+            <i class="devicon-css3-plain text-3xl text-blue-500"></i>
+          </div>
+          <div
+            class="absolute bottom-1/4 -left-10 w-16 h-16 bg-[#0a0a0c]/80 border border-white/10 rounded-full flex items-center justify-center backdrop-blur-xl shadow-[0_0_20px_rgba(59,130,246,0.15)] float-anim z-30 group-hover:scale-110 group-hover:-rotate-12 transition-all duration-500 delay-150 hover:border-orange-500/50">
+            <i class="devicon-html5-plain text-3xl text-orange-500"></i>
+          </div>
+          <div
+            class="absolute -bottom-8 right-0 w-14 h-14 bg-[#0a0a0c]/80 border border-white/10 rounded-full flex items-center justify-center backdrop-blur-xl shadow-[0_0_20px_rgba(59,130,246,0.15)] float-anim-delayed z-30 group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 delay-200 hover:border-red-500/50">
+            <i class="devicon-java-plain text-2xl text-red-500"></i>
+          </div>
+
+          <!-- The Profile Image itself -->
+          <div
+            class="w-full h-full rounded-[2rem] overflow-hidden bg-neutral-900 border border-white/5 relative group-hover:shadow-[0_0_40px_rgba(59,130,246,0.3)] transition-all duration-700">
+
+            <!-- Fallback/Placeholder Text in case image breaks -->
+            <div
+              class="absolute inset-0 flex flex-col items-center justify-center text-gray-500 text-sm italic z-0 bg-[#050505] p-6 text-center">
+              <i data-lucide="image" class="w-8 h-8 mb-2 opacity-50"></i>
+              [ Insira aqui sua foto (Ahslam Mendes) substituindo o src="sua-foto.jpg" ]
+            </div>
+
+            <!-- Imagem Local -->
+            <img src="assets/WhatsApp Image 2026-03-27 at 19.07.29.jpeg" alt="Ahslam Mendes"
+              class="w-full h-full object-cover relative z-10 opacity-90 group-hover:opacity-100 img-breathe transition-all duration-700">
+
+            <!-- Vignette Gradient overlay -->
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-[#0A0A0C] via-transparent to-transparent z-10 opacity-60">
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Sobre Mim Section -->
+  <section id="sobre" class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-24 relative z-10 flex flex-col items-center">
+    <!-- Glow Effect Backgound -->
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-blue-600/5 rounded-full blur-[100px] -z-10">
+    </div>
+
+    <!-- Badge -->
+    <div
+      class="inline-flex items-center gap-3 px-1.5 py-1.5 pr-4 rounded-full bg-white/5 border border-white/10 glassmorphism mb-8 fade-up opacity-0 relative z-20"
+      style="animation-play-state: running;">
+      <span
+        class="bg-blue-500/20 text-blue-400 rounded-full px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider">Trajetória</span>
+      <span class="text-xs text-gray-300 font-medium">Conheça minha história</span>
+    </div>
+
+    <!-- Title -->
+    <h2
+      class="text-4xl md:text-5xl lg:text-5xl font-heading font-light tracking-tight mb-12 text-center fade-up delay-100 opacity-0 relative z-20">
+      <span class="text-white">Quem </span><span class="text-blue-500 font-medium">sou eu?</span>
+    </h2>
+
+    <!-- Content Box Container -->
+    <div
+      class="w-full max-w-4xl group bg-[#0A0A0C]/80 border border-white/10 hover:border-blue-500/30 transition-colors duration-500 rounded-3xl p-8 md:p-12 shadow-[0_0_40px_rgba(0,0,0,0.5)] backdrop-blur-xl relative fade-up delay-200 opacity-0">
+
+      <!-- Decorative Elements in Card -->
+      <div
+        class="absolute -top-[1px] left-12 right-12 h-[1px] bg-gradient-to-r from-transparent via-blue-500/50 to-transparent">
+      </div>
+      <div
+        class="absolute -bottom-[1px] left-20 right-20 h-[1px] bg-gradient-to-r from-transparent via-blue-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+      </div>
+
+      <div
+        class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-[80px] pointer-events-none group-hover:bg-blue-500/20 transition-colors duration-700">
+      </div>
+
+      <!-- Icon Decorativo -->
+      <div
+        class="absolute -top-6 -left-6 w-12 h-12 rounded-xl bg-[#0A0A0C] border border-white/10 flex items-center justify-center text-blue-400 shadow-xl group-hover:scale-110 transition-transform duration-500 z-30">
+        <i data-lucide="terminal" class="w-5 h-5"></i>
+      </div>
+
+      <div class="relative z-10 space-y-6 text-lg md:text-[19px] text-gray-400 font-sans leading-relaxed">
+        <p>
+          Atualmente cursando <strong class="text-white font-medium">Análise e Desenvolvimento de Sistemas</strong> na
+          <strong class="text-blue-400 font-medium">Escola e Faculdade SENAI Gaspar Ricardo Júnior</strong>, sou
+          fascinado por entender como as coisas funcionam por trás das telas.
+        </p>
+        <p>
+          Minha jornada na tecnologia começou com a curiosidade de <span class="text-gray-300">criar meus primeiros
+            sites e automatizar tarefas</span>, e hoje meu foco é me aprofundar em desenvolvimento <strong
+            class="text-white font-medium">Full-stack</strong>. Acredito no aprendizado contínuo e passo a maior parte
+          do meu tempo livre explorando novas documentações, resolvendo desafios de lógica ou contribuindo para projetos
+          acadêmicos e pessoais.
+        </p>
+        <p>
+          Busco minha primeira oportunidade profissional para aplicar meus conhecimentos na prática, colaborar com
+          equipes experientes e gerar impacto através da tecnologia.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack Section -->
+  <section id="stack" class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-24 relative z-10 flex flex-col items-center">
+
+    <!-- Decorative Glow -->
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-blue-600/5 rounded-full blur-[120px] -z-10">
+    </div>
+
+    <!-- Badge -->
+    <div
+      class="inline-flex items-center gap-3 px-1.5 py-1.5 pr-4 rounded-full bg-white/5 border border-white/10 glassmorphism mb-8 fade-up opacity-0 relative z-20"
+      style="animation-play-state: running;">
+      <span
+        class="bg-blue-500/20 text-blue-400 rounded-full px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider">Stack</span>
+      <span class="text-xs text-gray-300 font-medium">Habilidades e Tecnologias</span>
+    </div>
+
+    <!-- Title -->
+    <h2
+      class="text-4xl md:text-5xl font-heading font-light tracking-tight mb-6 text-center fade-up delay-100 opacity-0 relative z-20">
+      <span class="text-white">O que eu trago na </span><span class="text-blue-500 font-medium">mochila</span>
+    </h2>
+
+    <p class="text-lg text-gray-400 font-sans max-w-2xl text-center mb-16 fade-up delay-200 opacity-0">
+      Como estudante, estou construindo uma base sólida. Estas são as tecnologias com as quais tenho mais familiaridade
+      e utilizo nos meus projetos diários:
+    </p>
+
+    <!-- Cards Grid -->
+    <div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 fade-up delay-300 opacity-0 relative z-20">
+
+      <!-- Linguagens -->
+      <div
+        class="p-6 md:p-8 rounded-3xl bg-[#0A0A0C]/80 border border-white/10 hover:border-blue-500/30 transition-all duration-500 group hover:-translate-y-1 shadow-[0_0_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(59,130,246,0.1)] backdrop-blur-md relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+          <i data-lucide="code-2" class="w-16 h-16 text-blue-500"></i>
+        </div>
+        <div class="flex items-center gap-4 mb-6 relative z-10">
+          <div
+            class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+            <i data-lucide="file-code" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-medium text-white tracking-tight">Linguagens</h3>
+        </div>
+        <div class="flex flex-wrap gap-2 relative z-10">
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-javascript-plain text-yellow-400"></i> JavaScript</span>
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-python-plain text-blue-400"></i> Python</span>
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-java-plain text-red-500"></i> Java</span>
+        </div>
+      </div>
+
+      <!-- Front-end -->
+      <div
+        class="p-6 md:p-8 rounded-3xl bg-[#0A0A0C]/80 border border-white/10 hover:border-cyan-500/30 transition-all duration-500 group hover:-translate-y-1 shadow-[0_0_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(6,182,212,0.1)] backdrop-blur-md relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+          <i data-lucide="layout" class="w-16 h-16 text-cyan-500"></i>
+        </div>
+        <div class="flex items-center gap-4 mb-6 relative z-10">
+          <div
+            class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+            <i data-lucide="monitor" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-medium text-white tracking-tight">Front-end</h3>
+        </div>
+        <div class="flex flex-wrap gap-2 relative z-10">
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-html5-plain text-orange-500"></i> HTML5</span>
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-css3-plain text-blue-500"></i> CSS3</span>
+        </div>
+      </div>
+
+      <!-- Back-end -->
+      <div
+        class="p-6 md:p-8 rounded-3xl bg-[#0A0A0C]/80 border border-white/10 hover:border-emerald-500/30 transition-all duration-500 group hover:-translate-y-1 shadow-[0_0_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(16,185,129,0.1)] backdrop-blur-md relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+          <i data-lucide="server" class="w-16 h-16 text-emerald-500"></i>
+        </div>
+        <div class="flex items-center gap-4 mb-6 relative z-10">
+          <div
+            class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <i data-lucide="terminal-square" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-medium text-white tracking-tight">Back-end</h3>
+        </div>
+        <div class="flex flex-wrap gap-2 relative z-10">
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-java-plain text-red-500"></i> Java</span>
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-python-plain text-blue-400"></i> Python</span>
+        </div>
+      </div>
+
+      <!-- Bancos de Dados -->
+      <div
+        class="p-6 md:p-8 rounded-3xl bg-[#0A0A0C]/80 border border-white/10 hover:border-purple-500/30 transition-all duration-500 group hover:-translate-y-1 shadow-[0_0_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(168,85,247,0.1)] backdrop-blur-md relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+          <i data-lucide="database" class="w-16 h-16 text-purple-500"></i>
+        </div>
+        <div class="flex items-center gap-4 mb-6 relative z-10">
+          <div
+            class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+            <i data-lucide="database" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-medium text-white tracking-tight">Bancos de Dados</h3>
+        </div>
+        <div class="flex flex-wrap gap-2 relative z-10">
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-mysql-plain text-blue-500"></i> MySQL</span>
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-postgresql-plain text-blue-400"></i> PostgreSQL</span>
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-docker-plain text-blue-500"></i> Docker</span>
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              data-lucide="server-cog" class="w-4 h-4 text-purple-400"></i> PGAdmin</span>
+        </div>
+      </div>
+
+      <!-- Ferramentas & Metodologias -->
+      <div
+        class="p-6 md:p-8 rounded-3xl bg-[#0A0A0C]/80 border border-white/10 hover:border-orange-500/30 transition-all duration-500 group hover:-translate-y-1 shadow-[0_0_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(249,115,22,0.1)] backdrop-blur-md relative overflow-hidden lg:col-span-2 md:col-span-2">
+        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+          <i data-lucide="wrench" class="w-16 h-16 text-orange-500"></i>
+        </div>
+        <div class="flex items-center gap-4 mb-6 relative z-10">
+          <div
+            class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400">
+            <i data-lucide="git-merge" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-medium text-white tracking-tight">Ferramentas & Metodologias</h3>
+        </div>
+        <div class="flex flex-wrap gap-2 relative z-10">
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-git-plain text-orange-500"></i> Git/GitHub</span>
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-docker-plain text-blue-500"></i> Docker</span>
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              data-lucide="users" class="w-4 h-4 text-emerald-400"></i> Scrum</span>
+          <span
+            class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 flex items-center gap-2 hover:bg-white/10 hover:text-white transition-colors"><i
+              class="devicon-postman-plain text-orange-500"></i> Postman</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Projetos / Timeline Section -->
+  <section id="projetos" class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-24 relative z-10 flex flex-col items-center">
+
+    <!-- Decorative Glow -->
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[100%] bg-blue-600/5 rounded-full blur-[150px] -z-10">
+    </div>
+
+    <!-- Badge -->
+    <div
+      class="inline-flex items-center gap-3 px-1.5 py-1.5 pr-4 rounded-full bg-white/5 border border-white/10 glassmorphism mb-8 fade-up opacity-0 relative z-20"
+      style="animation-play-state: running;">
+      <span
+        class="bg-blue-500/20 text-blue-400 rounded-full px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider">Portfólio</span>
+      <span class="text-xs text-gray-300 font-medium">Projetos Recentes</span>
+    </div>
+
+    <!-- Title -->
+    <h2
+      class="text-4xl md:text-5xl font-heading font-light tracking-tight mb-6 text-center fade-up delay-100 opacity-0 relative z-20">
+      <span class="text-white">Projetos em </span><span class="text-blue-500 font-medium">Destaque</span>
+    </h2>
+
+    <p class="text-lg text-gray-400 font-sans max-w-2xl text-center mb-24 fade-up delay-200 opacity-0 relative z-20">
+      Uma seleção de trabalhos que desenvolvi para aplicar meus estudos na prática, focando em resolver problemas reais
+      e aprender novas tecnologias.
+    </p>
+
+    <!-- Timeline Container -->
+    <div class="relative w-full max-w-5xl mx-auto fade-up delay-300 opacity-0">
+
+      <!-- Linha Central (Vertical Line) -->
+      <div
+        class="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-blue-500/0 via-blue-500/30 to-blue-500/0 -translate-x-[1px]">
+      </div>
+
+      <!-- Project 1: FinTrack API (Card Right on MD) -->
+      <div
+        class="relative flex flex-col md:flex-row justify-between items-start md:items-center w-full mb-16 md:mb-32 group">
+        <!-- Date (Left on MD, hidden on mobile for better flow and placed above card instead) -->
+        <div
+          class="hidden md:flex w-full md:w-5/12 justify-end pr-12 order-1 opacity-50 group-hover:opacity-100 transition-opacity duration-500">
+          <span
+            class="font-heading font-bold text-5xl text-blue-500/30 group-hover:text-blue-500/80 transition-colors duration-500 tracking-wider">2024</span>
+        </div>
+
+        <!-- Timeline Marker -->
+        <div
+          class="absolute left-6 md:left-1/2 top-8 md:top-1/2 w-4 h-4 rounded-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.8)] border-[3px] border-[#050505] -translate-x-[8px] md:-translate-y-1/2 z-10 transition-transform duration-500 group-hover:scale-150">
+        </div>
+
+        <!-- Card -->
+        <div class="w-full md:w-5/12 pl-16 md:pl-12 order-2 mt-4 md:mt-0 relative">
+          <!-- Mobile Date -->
+          <div class="md:hidden mb-2">
+            <span class="font-heading font-bold text-2xl text-blue-500/50">2024</span>
+          </div>
+          <!-- Card Container -->
+          <div
+            class="p-6 md:p-8 rounded-3xl bg-[#0A0A0C]/80 border border-white/10 hover:border-blue-500/30 transition-all duration-500 shadow-[0_0_20px_rgba(0,0,0,0.5)] backdrop-blur-md relative overflow-hidden group-hover:-translate-y-2 group-hover:shadow-[0_10px_40px_rgba(59,130,246,0.15)]">
+            <div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+              <i data-lucide="wallet" class="w-24 h-24 text-blue-500"></i>
+            </div>
+
+            <h3 class="text-2xl font-bold text-white tracking-tight mb-4 relative z-10">FinTrack API</h3>
+
+            <div class="space-y-4 relative z-10">
+              <p class="text-gray-400 font-sans text-sm md:text-base leading-relaxed">
+                <strong class="text-white font-medium">O que é:</strong> Uma API RESTful desenvolvida para controle de
+                finanças pessoais, permitindo aos usuários registrar receitas, despesas, categorizar gastos e gerar
+                balanços mensais.
+              </p>
+              <p class="text-gray-400 font-sans text-sm md:text-base leading-relaxed">
+                <strong class="text-white font-medium">O que aprendi:</strong> Modelagem de dados relacionais, criação
+                de middlewares de validação de dados e implementação de segurança com autenticação via token JWT.
+              </p>
+            </div>
+
+            <!-- Stack Tags -->
+            <div class="flex flex-wrap gap-2 mt-6 relative z-10">
+              <span
+                class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-mono text-gray-300">Node.js</span>
+              <span
+                class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-mono text-gray-300">Express</span>
+              <span
+                class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-mono text-gray-300">PostgreSQL</span>
+              <span
+                class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-mono text-gray-300">Prisma
+                ORM</span>
+            </div>
+
+            <!-- Links -->
+            <div class="mt-8 flex gap-4 justify-start relative z-10">
+              <a href="https://github.com/seuperfil/fintrack-api" target="_blank"
+                class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-blue-400 font-medium transition-colors">
+                <i data-lucide="github" class="w-4 h-4"></i> GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: AdoteUmPet (Card Left on MD) -->
+      <div
+        class="relative flex flex-col md:flex-row justify-between items-start md:items-center w-full mb-16 md:mb-32 group">
+
+        <!-- Timeline Marker -->
+        <div
+          class="absolute left-6 md:left-1/2 top-8 md:top-1/2 w-4 h-4 rounded-full bg-cyan-500 shadow-[0_0_15px_rgba(6,182,212,0.8)] border-[3px] border-[#050505] -translate-x-[8px] md:-translate-y-1/2 z-10 transition-transform duration-500 group-hover:scale-150">
+        </div>
+
+        <!-- Card (Left on MD) -->
+        <div class="w-full md:w-5/12 pl-16 md:pl-0 pr-0 md:pr-12 order-2 md:order-1 mt-4 md:mt-0 relative">
+          <!-- Mobile Date -->
+          <div class="md:hidden mb-2">
+            <span class="font-heading font-bold text-2xl text-cyan-500/50">2023</span>
+          </div>
+          <!-- Card Container -->
+          <div
+            class="p-6 md:p-8 rounded-3xl bg-[#0A0A0C]/80 border border-white/10 hover:border-cyan-500/30 transition-all duration-500 shadow-[0_0_20px_rgba(0,0,0,0.5)] backdrop-blur-md relative overflow-hidden group-hover:-translate-y-2 group-hover:shadow-[0_10px_40px_rgba(6,182,212,0.15)]">
+            <div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+              <i data-lucide="heart-handshake" class="w-24 h-24 text-cyan-500"></i>
+            </div>
+
+            <h3 class="text-2xl font-bold text-white tracking-tight mb-4 relative z-10">AdoteUmPet</h3>
+
+            <div class="space-y-4 relative z-10">
+              <p class="text-gray-400 font-sans text-sm md:text-base leading-relaxed">
+                <strong class="text-white font-medium">O que é:</strong> Uma aplicação web responsiva que conecta
+                abrigos de animais a possíveis adotantes, com sistema de filtros por espécie, idade e porte.
+              </p>
+              <p class="text-gray-400 font-sans text-sm md:text-base leading-relaxed">
+                <strong class="text-white font-medium">O que aprendi:</strong> Gerenciamento de estado global com React
+                Hooks, consumo de APIs assíncronas, boas práticas de componentização e deploy rápido.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mt-6 relative z-10">
+              <span
+                class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-mono text-gray-300">React.js</span>
+              <span
+                class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-mono text-gray-300">Tailwind
+                CSS</span>
+              <span
+                class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-mono text-gray-300">Firebase</span>
+            </div>
+
+            <div class="mt-8 flex gap-6 justify-start relative z-10">
+              <a href="https://github.com/seuperfil/adote-um-pet" target="_blank"
+                class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-cyan-400 font-medium transition-colors">
+                <i data-lucide="github" class="w-4 h-4"></i> GitHub
+              </a>
+              <a href="https://adoteumpet-demo.vercel.app" target="_blank"
+                class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-cyan-400 font-medium transition-colors">
+                <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Date (Right on MD) -->
+        <div
+          class="hidden md:flex w-full md:w-5/12 justify-start pl-12 order-2 opacity-50 group-hover:opacity-100 transition-opacity duration-500">
+          <span
+            class="font-heading font-bold text-5xl text-cyan-500/30 group-hover:text-cyan-500/80 transition-colors duration-500 tracking-wider">2023</span>
+        </div>
+      </div>
+
+      <!-- Project 3: PriceTracker (Card Right on MD) -->
+      <div class="relative flex flex-col md:flex-row justify-between items-start md:items-center w-full group">
+        <!-- Date -->
+        <div
+          class="hidden md:flex w-full md:w-5/12 justify-end pr-12 order-1 opacity-50 group-hover:opacity-100 transition-opacity duration-500">
+          <span
+            class="font-heading font-bold text-5xl text-emerald-500/30 group-hover:text-emerald-500/80 transition-colors duration-500 tracking-wider">2023</span>
+        </div>
+
+        <!-- Timeline Marker -->
+        <div
+          class="absolute left-6 md:left-1/2 top-8 md:top-1/2 w-4 h-4 rounded-full bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.8)] border-[3px] border-[#050505] -translate-x-[8px] md:-translate-y-1/2 z-10 transition-transform duration-500 group-hover:scale-150">
+        </div>
+
+        <!-- Card -->
+        <div class="w-full md:w-5/12 pl-16 md:pl-12 order-2 mt-4 md:mt-0 relative">
+          <!-- Mobile Date -->
+          <div class="md:hidden mb-2">
+            <span class="font-heading font-bold text-2xl text-emerald-500/50">2023</span>
+          </div>
+          <!-- Card Container -->
+          <div
+            class="p-6 md:p-8 rounded-3xl bg-[#0A0A0C]/80 border border-white/10 hover:border-emerald-500/30 transition-all duration-500 shadow-[0_0_20px_rgba(0,0,0,0.5)] backdrop-blur-md relative overflow-hidden group-hover:-translate-y-2 group-hover:shadow-[0_10px_40px_rgba(16,185,129,0.15)]">
+            <div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
+              <i data-lucide="bot" class="w-24 h-24 text-emerald-500"></i>
+            </div>
+
+            <h3 class="text-2xl font-bold text-white tracking-tight mb-4 relative z-10">PriceTracker Bot</h3>
+
+            <div class="space-y-4 relative z-10">
+              <p class="text-gray-400 font-sans text-sm md:text-base leading-relaxed">
+                <strong class="text-white font-medium">O que é:</strong> Script de automação que realiza leitura diária
+                (web scraping) e envia alertas de preços de produtos específicos em e-commerces por e-mail.
+              </p>
+              <p class="text-gray-400 font-sans text-sm md:text-base leading-relaxed">
+                <strong class="text-white font-medium">O que aprendi:</strong> Fundamentos de web scraping, manipulação
+                e limpeza de dados via Pandas e integração com servidores de e-mail (SMTP).
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mt-6 relative z-10">
+              <span
+                class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-mono text-gray-300">Python</span>
+              <span
+                class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-mono text-gray-300">BeautifulSoup</span>
+              <span
+                class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-mono text-gray-300">Pandas</span>
+              <span
+                class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-mono text-gray-300">Cron</span>
+            </div>
+
+            <div class="mt-8 flex gap-4 justify-start relative z-10">
+              <a href="https://github.com/seuperfil/price-tracker-bot" target="_blank"
+                class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-emerald-400 font-medium transition-colors">
+                <i data-lucide="github" class="w-4 h-4"></i> GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contato Section -->
+  <section id="contato" class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-32 relative z-10 flex flex-col items-center">
+
+    <!-- Decorative Glow -->
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-blue-600/10 rounded-full blur-[150px] -z-10 pointer-events-none">
+    </div>
+
+    <div
+      class="w-full bg-[#0A0A0C]/60 border border-white/10 hover:border-blue-500/30 transition-colors duration-700 rounded-[3rem] p-8 lg:p-24 md:p-16 shadow-[0_0_50px_rgba(0,0,0,0.5)] backdrop-blur-xl relative overflow-hidden flex flex-col items-center text-center fade-up opacity-0 relative z-20 group">
+
+      <!-- Subtle internal glows -->
+      <div
+        class="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-blue-500/20 rounded-full blur-[100px] pointer-events-none group-hover:bg-blue-500/30 transition-colors duration-700">
+      </div>
+
+      <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none">
+      </div>
+
+      <!-- Badge -->
+      <div
+        class="inline-flex items-center gap-3 px-1.5 py-1.5 pr-4 rounded-full bg-white/5 border border-white/10 glassmorphism mb-8 relative z-20">
+        <span
+          class="bg-blue-500/20 text-blue-400 rounded-full px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider">Contato</span>
+        <span class="text-xs text-gray-300 font-medium">Bora Conversar?</span>
+      </div>
+
+      <!-- Title -->
+      <h2 class="text-4xl md:text-5xl lg:text-6xl font-heading font-light tracking-tight mb-8 relative z-20">
+        <span class="text-white">Vamos construir </span><span class="text-blue-500 font-medium">algo juntos?</span>
+      </h2>
+
+      <!-- Text -->
+      <p class="text-lg md:text-xl text-gray-400 font-sans max-w-2xl leading-relaxed mb-12 relative z-20">
+        Estou sempre aberto para conversar sobre tecnologia, novas oportunidades de estágio/júnior ou projetos
+        open-source. Sinta-se à vontade para me mandar uma mensagem!
+      </p>
+
+      <!-- CTA Button (Finex Glow Style) -->
+      <a href="mailto:ahslam.email@.com"
+        class="group/btn inline-flex overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.5)] focus:outline-none text-base md:text-lg font-medium text-white h-[60px] md:h-[64px] rounded-full relative items-center justify-center px-10 mb-16 z-20"
+        style="--border-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.2)); --border-radius-before: 9999px">
+        <!-- Full Border Beam -->
+        <div class="absolute inset-0 -z-20 rounded-full overflow-hidden p-[1px]">
+          <div class="absolute inset-[-100%] bg-[conic-gradient(from_0deg,transparent_0_300deg,#3b82f6_360deg)]"
+            style="animation: beam-spin 3s linear infinite;"></div>
+          <div class="absolute inset-[1px] rounded-full bg-[#050505]"></div>
+        </div>
+
+        <!-- Inner Background & Effects -->
+        <div
+          class="absolute top-[2px] right-[2px] bottom-[2px] left-[2px] overflow-hidden bg-[#0A0A0A] rounded-full -z-10">
+          <div class="absolute inset-0 bg-gradient-to-b from-blue-900/20 to-transparent"></div>
+          <div class="absolute inset-0 opacity-[0.07] mix-blend-plus-lighter"
+            style="background-image: repeating-linear-gradient(90deg, #fff, #fff 1px, transparent 1px, transparent 8px); background-size: 24px 100%; animation: lines-slide 1.5s linear infinite;">
+          </div>
+          <div
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-2/3 h-1/2 bg-blue-500/20 blur-[12px] rounded-full pointer-events-none transition-colors duration-500 group-hover/btn:bg-blue-500/40">
+          </div>
+        </div>
+
+        <span
+          class="relative z-10 flex items-center gap-3 uppercase font-semibold tracking-wider text-white/90 group-hover/btn:text-white pt-0.5">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+          Enviar um e-mail
+        </span>
+      </a>
+
+      <!-- Social Links -->
+      <div
+        class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 w-full pt-10 border-t border-white/5 relative z-20">
+
+        <a href="mailto:ahslam.email@.com"
+          class="flex flex-col md:flex-row items-center gap-4 group/icon text-gray-400 hover:text-white transition-colors">
+          <div
+            class="w-12 h-12 rounded-full bg-[#0A0A0C] border border-white/10 flex items-center justify-center group-hover/icon:bg-blue-500/10 group-hover/icon:border-blue-500/50 group-hover/icon:text-blue-400 group-hover/icon:shadow-[0_0_15px_rgba(59,130,246,0.3)] transition-all duration-300">
+            <i data-lucide="at-sign" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs md:text-sm font-medium tracking-wide">ahslam.email@.com</span>
+        </a>
+
+        <a href="https://www.linkedin.ahslamfi_citicio" target="_blank"
+          class="flex flex-col md:flex-row items-center gap-4 group/icon text-gray-400 hover:text-white transition-colors">
+          <div
+            class="w-12 h-12 rounded-full bg-[#0A0A0C] border border-white/10 flex items-center justify-center group-hover/icon:bg-blue-500/10 group-hover/icon:border-blue-500/50 group-hover/icon:text-blue-400 group-hover/icon:shadow-[0_0_15px_rgba(59,130,246,0.3)] transition-all duration-300">
+            <i class="devicon-linkedin-plain text-xl transition-colors duration-300"></i>
+          </div>
+          <span class="text-xs md:text-sm font-medium tracking-wide">LinkedIn</span>
+        </a>
+
+        <a href="https://github.com/ahslamficticio" target="_blank"
+          class="flex flex-col md:flex-row items-center gap-4 group/icon text-gray-400 hover:text-white transition-colors">
+          <div
+            class="w-12 h-12 rounded-full bg-[#0A0A0C] border border-white/10 flex items-center justify-center group-hover/icon:bg-blue-500/10 group-hover/icon:border-blue-500/50 group-hover/icon:text-blue-400 group-hover/icon:shadow-[0_0_15px_rgba(59,130,246,0.3)] transition-all duration-300">
+            <i class="devicon-github-original text-xl transition-colors duration-300"></i>
+          </div>
+          <span class="text-xs md:text-sm font-medium tracking-wide">GitHub</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Minimalista -->
+  <footer class="w-full border-t border-white/5 py-8 text-center relative z-10 bg-black/40 backdrop-blur-xl">
+    <p class="text-gray-500 text-xs md:text-sm font-sans flex items-center justify-center gap-2">
+      <span class="text-gray-400">Desenvolvido com</span>
+      <i data-lucide="coffee" class="w-4 h-4 text-white"></i>
+      <span class="text-gray-400">e código por</span><strong class="text-white font-medium">Ahslam Mendes</strong>.
+      &copy; 2024
+    </p>
+  </footer>
+
+  <script>
+    // Inicializar os ícones do Lucide
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>
